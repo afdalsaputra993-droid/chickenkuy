@@ -1,0 +1,190 @@
+---
+// Menu.astro — Menu & Harga section for Chicken Kuy.
+// All content sourced from menu.js + site.js; no business values hardcoded.
+import { Image } from "astro:assets";
+import { menuIntro, menuItems, menuLabels } from "@/data/menu.js";
+import { formatRupiah, buildOrderLink } from "@/utils/order.js";
+
+// Resolve image filenames to Astro ImageMetadata
+const imageMap = import.meta.glob(
+  "/src/assets/menu/*.{jpg,jpeg,png,webp,svg}",
+  { eager: true }
+);
+
+const items = menuItems.map((item) => {
+  const path = `/src/assets/menu/${item.image}`;
+  const mod = imageMap[path];
+  if (!mod) {
+    throw new Error(
+      `[Menu] Missing image: ${path}. Add it to src/assets/menu/ or update data/menu.js.`
+    );
+  }
+  return { ...item, src: mod.default };
+});
+
+// Label metadata
+const labelIcon = {
+  terlaris: "bi-fire",
+  pedas: "bi-lightning-charge-fill",
+  habis: "bi-slash-circle",
+};
+const labelClass = {
+  terlaris: "menu-badge--terlaris",
+  pedas: "menu-badge--pedas",
+  habis: "menu-badge--habis",
+};
+---
+
+<section id="menu" class="menu-section py-5" aria-labelledby="menu-title">
+  <div class="jalur-ayam">
+    <svg viewBox="0 0 1440 300" preserveAspectRatio="none">
+    <path
+      id="garisAyam"
+      d="M -60 190 C 220 40, 460 320, 720 180 C 980 40, 1220 300, 1500 150"
+      fill="none"
+      stroke="#ffc107"
+      stroke-width="4"
+      stroke-dasharray="10 10"
+      stroke-linecap="round"
+    />
+  </svg>
+
+  <div class="ayam">🐔</div>
+  </div>
+  <div class="container">
+    <header class="text-center mb-5">
+      <p class="menu-eyebrow">{menuIntro.eyebrow}</p>
+      <h2 id="menu-title" class="fw-bold mb-2">{menuIntro.title}</h2>
+      <p class="menu-intro">{menuIntro.text}</p>
+    </header>
+
+    <ul class="list-unstyled row g-4 justify-content-center">
+      {items.map((item) => {
+        const isSoldOut = item.label === "habis";
+        const firstVariant = item.variants[0];
+         const orderLink = !isSoldOut
+          ? buildOrderLink(item.name, firstVariant.name, firstVariant.price)
+          : null;
+
+        return (
+          <li class="col-12 col-md-6 col-lg-4 bg-transparent">
+            <article
+              class="menu-card rounded-4"
+              data-menu-card
+              data-item-id={item.id}
+              data-sold-out={isSoldOut ? "true" : "false"}
+            >
+              {/* Media (image + overlays) */}
+              <div class="menu-media bg-transparent">
+                <div class="ratio p-4 ratio-1x1 menu-image-wrap">
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    width={640}
+                    height={640}
+                    widths={[320, 480, 640]}
+                    sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+
+                {isSoldOut && (
+                  <div class="menu-soldout-overlay" aria-hidden="true">
+                    <span>Sedang habis</span>
+                  </div>
+                )}
+
+                {item.label && (
+                  <span class={`menu-badge ${labelClass[item.label]}`}>
+                    <i class={`bi ${labelIcon[item.label]}`} aria-hidden="true"></i>
+                    {menuLabels[item.label]}
+                  </span>
+                )}
+              </div>
+
+              {/* Body */}
+              <div class="menu-card-body">
+                <h3 class="menu-name">{item.name}</h3>
+                <p class="menu-desc">{item.description}</p>
+
+                {/* <fieldset
+                  class="menu-variants"
+                  disabled={isSoldOut ? "" : undefined}
+                >
+                  <legend class="visually-hidden">{item.variantLabel}</legend>
+                  <p class="menu-variant-label" aria-hidden="true">
+                    {item.variantLabel}
+                  </p>
+                  <div class="d-flex flex-wrap gap-2">
+                    {item.variants.map((variant, i) => (
+                      <>
+                        <input
+                          type="radio"
+                          class="btn-check"
+                          name={`varian-${item.id}`}
+                          id={`varian-${item.id}-${i}`}
+                          data-price={variant.price}
+                          data-variant={variant.name}
+                          checked={i === 0}
+                          disabled={isSoldOut}
+                        />
+                        <label
+                          class="btn btn-outline-primary btn-sm menu-variant-btn"
+                          for={`varian-${item.id}-${i}`}
+                        >
+                          {variant.name}
+                        </label>
+                      </>
+                    ))}
+                  </div>
+                </fieldset> */}
+
+                <div class="menu-price-row">
+                  <span
+                    class="menu-price"
+                    data-price-display
+                    aria-live="polite"
+                  >
+                    {formatRupiah(firstVariant.price)}
+                  </span>
+                </div>
+
+                {isSoldOut ? (
+                  <button
+                    type="button"
+                    class="btn btn-secondary w-100 menu-order-btn"
+                    disabled
+                    aria-disabled="true"
+                  >
+                    Sedang habis
+                  </button>
+                ) : (
+                  <a
+                    href={orderLink}
+                    class="btn btn-primary w-100 menu-order-btn"
+                    data-order-btn
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Pesan ${item.name} via WhatsApp`}
+                  >
+                    <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                    <span>Pesan</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import "@/scripts/menu.js";
+</script>
+
+<style lang="scss">
+  @use "../styles/components/module-menu.scss";
+</style>

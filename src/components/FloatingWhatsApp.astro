@@ -1,0 +1,30 @@
+---
+// FloatingWhatsApp.astro — Tombol WhatsApp melayang Chicken Kuy
+// Render hanya jika floatingWa.enabled === true.
+import { WA_NUMBER } from "@/utils/whatsApp.js";
+import { floatingWa } from "@/data/cta.js";
+
+const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(floatingWa.message)}`;
+---
+
+{floatingWa.enabled && (
+  <a
+    class="floating-wa"
+    data-floating-wa
+    href={waHref}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={floatingWa.ariaLabel}
+  >
+    <i class="bi bi-whatsapp floating-wa-icon" aria-hidden="true"></i>
+    <span class="floating-wa-label" aria-hidden="true">{floatingWa.label}</span>
+  </a>
+)}
+
+<script>
+  import "@/scripts/cta.js";
+</script>
+
+<style lang="scss">
+  @use "../styles/components/module-cta.scss"
+</style>

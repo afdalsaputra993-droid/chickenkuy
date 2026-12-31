@@ -1,0 +1,57 @@
+// 1. Fungsi Bootstrap (wajib paling awal)
+@import "bootstrap/scss/functions";
+
+// 2. Warna dan variabel milikmu
+$primary: #E8000F;
+$secondary: #FFC400;
+$light: #F5F5DC;
+$dark: #1A1A1A;
+$success: #25D366;
+
+$body-bg: $light;
+$body-color: $dark;
+$font-family-base: "Inter", sans-serif;
+$headings-font-family: "Playfair Display", serif;
+
+// 3. Variabel bawaan Bootstrap
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+
+// 4. Tambah warna baru tanpa menghapus warna bawaan
+$custom-colors: (
+  "accent-cta": #FF7A00
+);
+$theme-colors: map-merge($theme-colors, $custom-colors);
+
+// 4b. Buat ulang peta turunan agar accent-cta ikut (versi RGB + utilitas)
+$theme-colors-rgb: map-loop($theme-colors, to-rgb, "$value");
+$utilities-colors: $theme-colors-rgb;
+$utilities-text: map-merge(
+  $utilities-colors,
+  ("black": to-rgb($black), "white": to-rgb($white), "body": to-rgb($body-color))
+);
+$utilities-bg: map-merge(
+  $utilities-colors,
+  ("black": to-rgb($black), "white": to-rgb($white), "body": to-rgb($body-bg))
+);
+$utilities-border: map-merge(
+  $utilities-colors,
+  ("white": to-rgb($white))
+);
+
+// 5. Sisa Bootstrap
+@import "bootstrap/scss/bootstrap";
+
+.logo-brand {
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .logo-brand {
+    width: 45px;
+    height: 45px;
+  }
+}

@@ -1,0 +1,177 @@
+// FAQ section — mobile-first, uses Bootstrap CSS vars only.
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+
+.faq-section {
+  scroll-margin-top: calc(var(--navbar-height, 72px) + 1rem);
+  background-color: var(--bs-body-bg);
+  padding-block: 3rem;
+
+  @include media-breakpoint-up(lg) {
+    padding-block: 4.5rem;
+  }
+}
+
+.faq-eyebrow {
+  letter-spacing: 0.18em;
+}
+
+.faq-title {
+  font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--bs-body-color);
+  margin-bottom: 0.75rem;
+}
+
+// ----- Accordion -----
+.faq-accordion {
+  // Override BS5 accordion vars via CSS custom properties (no hardcoded colors)
+  --bs-accordion-bg: var(--bs-tertiary-bg);
+  --bs-accordion-color: var(--bs-body-color);
+  --bs-accordion-border-color: var(--bs-border-color);
+  --bs-accordion-border-width: 1px;
+  --bs-accordion-border-radius: var(--bs-border-radius);
+  --bs-accordion-inner-border-radius: var(--bs-border-radius);
+  --bs-accordion-btn-padding-x: 1.25rem;
+  --bs-accordion-btn-padding-y: 1rem;
+  --bs-accordion-btn-color: var(--bs-body-color);
+  --bs-accordion-btn-bg: var(--bs-tertiary-bg);
+  --bs-accordion-btn-icon-width: 1.1rem;
+  --bs-accordion-btn-focus-border-color: var(--bs-primary);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem
+    rgba(var(--bs-primary-rgb), 0.35);
+  --bs-accordion-active-color: var(--bs-primary);
+  --bs-accordion-active-bg: var(--bs-primary-bg-subtle);
+
+  .accordion-item {
+    margin-bottom: 0.75rem;
+    border: var(--bs-accordion-border-width) solid
+      var(--bs-accordion-border-color);
+    border-radius: var(--bs-accordion-border-radius);
+    overflow: hidden;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .accordion-header {
+    margin-bottom: 0;
+    font-size: inherit; // don't let h3 size cascade into button
+  }
+
+  .accordion-button {
+    font-weight: 600;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    min-height: 44px; // tap target
+    color: var(--bs-accordion-btn-color);
+    background-color: var(--bs-accordion-btn-bg);
+
+    &:not(.collapsed) {
+      color: var(--bs-accordion-active-color);
+      background-color: var(--bs-accordion-active-bg);
+    }
+
+    &:focus {
+      box-shadow: var(--bs-accordion-btn-focus-box-shadow);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--bs-primary);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+  }
+
+  .accordion-body {
+    color: var(--bs-body-color);
+    line-height: 1.6;
+    padding-top: 0.75rem;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.faq-answer-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.5rem;
+  font-weight: 600;
+  color: var(--bs-primary);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+// ----- Contact block -----
+.faq-contact {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--bs-border-color);
+  text-align: center;
+
+  h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    margin-bottom: 1.25rem;
+  }
+
+  .btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  // Full-width button on small screens
+  @media (max-width: 575.98px) {
+    .btn {
+      width: 100%;
+    }
+  }
+}
+
+// ----- Reduced motion: kill collapse animation -----
+@media (prefers-reduced-motion: reduce) {
+  .faq-accordion .accordion-collapse,
+  .faq-accordion .collapsing {
+    transition: none !important;
+  }
+}
+
+.jalur-ayam {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.jalur-ayam svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ayam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 42px;
+  line-height: 1;
+}

@@ -1,0 +1,49 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Navbar from "@/components/Navbar.astro";
+import Hero from "@/components/Hero.astro";
+import BackgroundSlider from "@/components/BackgroundSlider.astro";
+import Gallery from "@/components/Gallery.astro";
+import Menu from "@/components/Menu.astro";
+import Location from "@/components/Location.astro";
+import About from "@/components/About.astro";
+import Faq from "@/components/Faq.astro";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp.astro";
+import HowToOrder from "@/components/HowToOrder.astro";
+import CtaBanner from "@/components/CtaBanner.astro";
+import Footer from "@/components/Footer.astro";
+---
+<BaseLayout title="chicken kuy slawi - by oji" >
+  <Navbar />
+  <main id="smooth-wrapper">
+    <div id="smooth-content">
+      <div class="position-relative d-flex flex-column justify-content-center" style="min-height: 100vh;">
+      <Hero />
+      <BackgroundSlider />
+      </div>
+      <Gallery />
+      <HowToOrder />s
+      <Menu />
+      <Location />
+      <About />
+      <Faq />
+      <CtaBanner />
+      <Footer />
+    </div>
+</main>
+  <FloatingWhatsApp />
+  </BaseLayout>
+
+  <script>
+    import gsap from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    import { ScrollSmoother } from "gsap/ScrollSmoother";
+    gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+
+    ScrollSmoother.create({
+      wrapper: "#smooth-wrapper",
+      content: "#smooth-content",
+      smooth: 1.2,
+      effects: true
+    })
+  </script>  

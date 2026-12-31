@@ -1,0 +1,263 @@
+// Location section — mobile-first, uses Bootstrap CSS vars only.
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+
+.location-section {
+  scroll-margin-top: calc(var(--navbar-height, 72px) + 1rem);
+  background-color: var(--bs-body-bg);
+}
+
+.location-eyebrow {
+  letter-spacing: 0.18em;
+}
+
+// Grid layout:
+//   Mobile : photo / map / info (stacked)
+//   Desktop: [photo]  [map]
+//            [info ]  [map]  (map stretches full height)
+.location-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "photo"
+    "map"
+    "info";
+
+  @include media-breakpoint-up(lg) {
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "photo map"
+      "info  map";
+  }
+}
+
+.location-photo {
+  grid-area: photo;
+
+  .ratio {
+    border-radius: var(--bs-border-radius);
+    overflow: hidden;
+    background-color: var(--bs-secondary-bg);
+  }
+}
+
+.location-map {
+  grid-area: map;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--bs-border-radius);
+  background-color: var(--bs-secondary-bg);
+  aspect-ratio: 4 / 3;
+
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  @include media-breakpoint-up(lg) {
+    aspect-ratio: auto;
+    min-height: 420px;
+    height: 100%;
+  }
+}
+
+.location-info {
+  grid-area: info;
+}
+
+.location-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  height: 100%;
+  padding: 1.25rem;
+  background-color: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+
+  @include media-breakpoint-up(lg) {
+    padding: 1.75rem;
+  }
+}
+
+.location-block {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.location-block-icon {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--bs-primary-bg-subtle);
+  color: var(--bs-primary);
+  font-size: 1rem;
+}
+
+.location-block-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.location-block-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bs-secondary-color);
+  margin-bottom: 0.25rem;
+}
+
+.location-block-value {
+  color: var(--bs-body-color);
+  line-height: 1.45;
+}
+
+address.location-block-value {
+  font-style: normal;
+}
+
+// Action buttons: full width stacked on mobile, side-by-side from sm
+.location-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+
+  @include media-breakpoint-up(sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+}
+
+// Fixed min-width so button doesn't resize when label swaps to "Tersalin"
+.location-copy-btn {
+  min-width: 10rem;
+}
+
+// Hours table
+.location-hours {
+  font-size: 0.875rem;
+  margin-bottom: 0;
+
+  caption {
+    caption-side: top;
+  }
+
+  th,
+  td {
+    padding: 0.35rem 0;
+    border: 0;
+    background-color: transparent;
+    vertical-align: middle;
+  }
+  th {
+    font-weight: 500;
+    text-align: left;
+  }
+  td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  tr.is-today {
+    th,
+    td {
+      background-color: var(--bs-primary-bg-subtle);
+      font-weight: 700;
+    }
+    th:first-child {
+      padding-left: 0.5rem;
+    }
+    td:last-child {
+      padding-right: 0.5rem;
+    }
+  }
+}
+
+.location-today-badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bs-primary);
+  background-color: var(--bs-body-bg);
+  border-radius: var(--bs-border-radius-sm);
+  border: 1px solid var(--bs-primary-border-subtle);
+}
+
+.location-hours-summary {
+  font-size: 0.875rem;
+  line-height: 1.5;
+
+  li + li {
+    margin-top: 0.25rem;
+  }
+}
+
+.location-hours-note {
+  font-size: 0.8rem;
+}
+
+// Focus ring
+.location-section :focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+}
+
+// Reduced motion: disable CSS transitions in this section
+@media (prefers-reduced-motion: reduce) {
+  .location-section {
+    .btn,
+    .ratio,
+    .location-map {
+      transition: none;
+    }
+  }
+}
+
+.jalur-ayam {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.jalur-ayam svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ayam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 42px;
+  line-height: 1;
+}

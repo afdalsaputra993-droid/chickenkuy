@@ -1,0 +1,89 @@
+// About section — mobile-first, uses Bootstrap CSS vars only.
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+
+.about-section {
+  scroll-margin-top: calc(var(--navbar-height, 72px) + 1rem);
+}
+
+.about-eyebrow {
+  letter-spacing: 0.18em;
+  margin-bottom: 0.5rem;
+}
+
+.about-title {
+  font-size: clamp(1.75rem, 2.5vw + 1rem, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--bs-body-color);
+  margin-bottom: 1.5rem;
+}
+
+// Constrain reading width to ~62 characters
+.about-body {
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.about-paragraph {
+  color: var(--bs-body-color);
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+
+// ----- Photo -----
+
+.about-photo {
+  // Cap width on mobile so the portrait doesn't overwhelm the page
+  max-width: 22rem;
+  margin-inline: auto;
+}
+
+.about-photo-media {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--bs-border-radius);
+  background-color: var(--bs-secondary-bg);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.about-photo-caption {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.about-owner-name {
+  display: block;
+  font-weight: 600;
+  color: var(--bs-body-color);
+  line-height: 1.3;
+}
+
+.about-owner-role {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--bs-secondary-color);
+  margin-top: 0.1rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 767px) {
+  .kolom-kanan {
+    height: 440px;
+  }
+}
+
+@media (min-width: 992px) {
+  .kolom-kanan {
+    height: 650px;
+  }
+}

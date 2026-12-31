@@ -1,0 +1,104 @@
+---
+// Hero.astro — Hero section for Chicken Kuy.
+// All content sourced from hero.js; no business values hardcoded here.
+import { hero } from "@/data/data-hero.js";
+
+// --- Image ---
+// TEMPORARY: SVG placeholder shown with plain <img> (per brief).
+// TO REPLACE WITH REAL PHOTO:
+//   1) Put your photo at src/assets/hero.jpg (4:5 ratio, ~1600x2000px).
+//   2) Uncomment the two lines below and the <Image> block in markup.
+//   3) Delete the heroPlaceholder import and the <img> block.
+// import { Image } from "astro:assets";
+// import heroImg from "@/assets/hero.jpg";
+
+// Build WhatsApp deep-link
+const waLink = `https://wa.me/${hero.whatsapp}?text=${encodeURIComponent(hero.waMessage)}`;
+
+// Rating is only rendered when real data exists.
+const hasRating = hero.rating && hero.rating.count > 0;
+---
+
+<section id="hero" class="hero-section d-flex flex-column">
+  <div class="container flex-grow-1 d-flex align-items-center">
+    <div class="hero-inner">
+      <div class="row align-items-center g-4 g-lg-5">
+
+        {/* Photo: top on mobile, right on desktop */}
+          <div class="col-lg-6 order-1 order-lg-2">
+    <div class="ratio" style="--bs-aspect-ratio:100%">
+      <img src="/hero-placeholder.png" class="object-fit-contain p-2" alt="Gambar samping hero" data-placeholder>
+    </div>
+  </div>
+
+        {/* Text: bottom on mobile, left on desktop */}
+        <div class="col-12 col-lg-6 order-2 order-lg-1 text-center text-lg-start">
+
+          <h1 class="hero-title" data-judul>
+            {hero.name}
+            <span class="hero-subtitle">{hero.subtitle}</span>
+          </h1>
+
+          <p class="hero-tagline" data-tagline>{hero.tagline}</p>
+          <p class="hero-description mb-4" data-deskripsi>{hero.description}</p>
+
+          {/* Actions: stacked full-width on mobile, side-by-side from sm */}
+          <div class="hero-actions d-grid d-sm-flex gap-2 gap-sm-3 justify-content-center justify-content-lg-start mb-3"
+               data-cta>
+            <a
+              href={waLink}
+              class="btn btn-primary btn-lg"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Pesan via WhatsApp (membuka tab baru)"
+            >
+              <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>
+              Pesan via WhatsApp
+            </a>
+            <a href="#menu" class="btn btn-outline-accent-cta btn-lg">
+              Lihat Menu
+            </a>
+          </div>
+
+          {/* Delivery info */}
+          <p class="hero-delivery small text-light d-inline-flex align-items-center gap-2 mb-2"
+             data-delivery>
+            <i class="bi bi-bicycle text-light" aria-hidden="true"></i>
+            <span>{hero.deliveryArea}</span>
+          </p>
+
+          {/* Rating — only rendered when real data exists */}
+          {hasRating && (
+            <div data-hero-animate>
+              <a
+                href={hero.rating.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hero-rating small d-inline-flex align-items-center gap-1 text-decoration-none text-body-secondary"
+                aria-label={`Rating ${hero.rating.value} dari 5, ${hero.rating.count} ulasan (membuka tab baru)`}
+              >
+                <i class="bi bi-star-fill text-warning" aria-hidden="true"></i>
+                <span>{hero.rating.value} ({hero.rating.count} ulasan)</span>
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {/* Scroll indicator */}
+  <div class="hero-scroll">
+    <a href="#menu" class="hero-scroll-link" data-hero-chevron aria-label="Gulir ke menu">
+      <i class="bi bi-chevron-double-down" aria-hidden="true"></i>
+    </a>
+  </div>
+</section>
+
+<script>
+  import "@/scripts/hero-animation.js";
+</script>
+
+<style lang="scss">
+  @use "../styles/components/module-hero.scss";
+</style>

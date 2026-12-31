@@ -1,0 +1,178 @@
+---
+// Location.astro — Lokasi & Jam Buka Chicken Kuy
+import { Image } from "astro:assets";
+import { locationIntro, locationInfo, hoursConfig } from "@/data/location.js";
+import { formatRange, summarizeHours, buildDirectionsUrl } from "@/utils/hours.js";
+
+// Map filename → imported ImageMetadata
+const imageMap = import.meta.glob("/src/assets/location/*.{jpg,jpeg,png,webp,svg}", { eager: true });
+const storefrontPath = `/src/assets/location/${locationInfo.storefrontImage}`;
+const storefrontMod = imageMap[storefrontPath];
+if (!storefrontMod) {
+  throw new Error(`[Location] Missing image: ${storefrontPath}. Add it or update location.js.`);
+}
+const storefrontImg = storefrontMod.default;
+
+const directionsUrl = buildDirectionsUrl(locationInfo.mapsQuery);
+const isTableMode = hoursConfig.mode === "table";
+const summaryLines = !isTableMode ? summarizeHours(hoursConfig.hours) : [];
+const hasNote = typeof hoursConfig.note === "string" && hoursConfig.note.trim().length > 0;
+---
+
+<section id="lokasi" class="location-section py-5" aria-labelledby="location-title">
+
+  <div class="jalur-ayam">
+    <svg viewBox="0 0 1440 300" preserveAspectRatio="none">
+    <path
+      id="garisAyam"
+      d="M -60 190 C 220 40, 460 320, 720 180 C 980 40, 1220 300, 1500 150"
+      fill="none"
+      stroke="#ffc107"
+      stroke-width="4"
+      stroke-dasharray="10 10"
+      stroke-linecap="round"
+    />
+  </svg>
+
+  <div class="ayam">🐔</div>
+  </div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <div class="text-center mb-5">
+      <span data-eyebrow class="location-eyebrow inline-block text-primary text-uppercase small fw-semibold">
+        {locationIntro.eyebrow}
+      </span>
+      <h2 data-title id="location-title" class="mt-2 mb-2">{locationIntro.title}</h2>
+      <p data-text class="text-body-secondary mb-0">{locationIntro.text}</p>
+    </div>
+
+    <!-- Grid: photo / map / info -->
+    <div class="location-grid">
+
+      <!-- Photo (top-left on desktop) -->
+      <div class="location-photo" data-loc-animate>
+        <div class="ratio ratio-4x3">
+          <Image
+            src={storefrontImg}
+            alt={locationInfo.storefrontAlt}
+            width={720}
+            height={540}
+            widths={[480, 720, 960]}
+            sizes="(min-width: 992px) 40vw, 100vw"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+
+      <!-- Map (right column desktop, stretched) -->
+      <div class="location-map" data-loc-animate>
+        <iframe
+          src={locationInfo.mapEmbedSrc}
+          title={`Peta lokasi di Slawi`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <!-- Info card (bottom-left on desktop) -->
+      <div class="location-info">
+        <div class="location-card">
+
+          <!-- Address -->
+          <div class="location-block" data-address>
+            <span class="location-block-icon" aria-hidden="true">
+              <i class="bi bi-geo-alt-fill"></i>
+            </span>
+            <div class="location-block-body">
+              <span class="location-block-label">Alamat</span>
+              <address class="location-block-value mb-0">{locationInfo.address}</address>
+            </div>
+          </div>
+
+          <!-- Landmark -->
+          <div class="location-block" data-landmark>
+            <span class="location-block-icon" aria-hidden="true">
+              <i class="bi bi-signpost-split-fill"></i>
+            </span>
+            <div class="location-block-body">
+              <span class="location-block-label">Patokan</span>
+              <p class="location-block-value mb-0">{locationInfo.landmark}</p>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="location-actions" data-cta>
+            <a
+              href={directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              <i class="bi bi-sign-turn-right-fill" aria-hidden="true"></i>
+              <span>Petunjuk arah</span>
+            </a>
+            <button
+              type="button"
+              class="btn btn-outline-primary location-copy-btn"
+              data-copy-address
+              data-address={locationInfo.address}
+            >
+              <i class="bi bi-clipboard" aria-hidden="true" data-copy-icon></i>
+              <span data-copy-label>Salin alamat</span>
+            </button>
+          </div>
+          <span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
+
+          <!-- Hours -->
+          <div class="location-block" data-time>
+            <span class="location-block-icon" aria-hidden="true">
+              <i class="bi bi-clock-fill"></i>
+            </span>
+            <div class="location-block-body">
+              <span class="location-block-label">Jam buka</span>
+
+              {isTableMode ? (
+                <table class="table table-sm location-hours mb-0">
+                  <caption class="visually-hidden">Jam buka per hari</caption>
+                  <tbody>
+                    {hoursConfig.hours.map((row) => (
+                      <tr data-day={row.day}>
+                        <th scope="row">{row.day}</th>
+                        <td>{formatRange(row)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : (
+                <ul class="list-unstyled mb-0 location-hours-summary">
+                  {summaryLines.map((line) => (
+                    <li>{line}</li>
+                  ))}
+                </ul>
+              )}
+
+              {hasNote && (
+                <p class="location-hours-note text-body-secondary mb-0 mt-2">
+                  {hoursConfig.note}
+                </p>
+              )}
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/scripts/location.js";
+</script>
+
+<style lang="scss">
+  @use "../styles/components/module-location.scss";
+  
+</style>

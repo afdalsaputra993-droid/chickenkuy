@@ -1,0 +1,112 @@
+---
+// HowToOrder.astro — Section "Cara Pesan" Chicken Kuy
+// Semua teks, ikon, link, jumlah langkah, dan catatan berasal dari howto.js.
+// Komponen ini tidak berisi konten yang di-hardcode.
+import { howtoIntro, howtoSteps, howtoNote } from "@/data/howto.js";
+
+// --- Column class adapts to step count ---
+//   1-2 steps → 2 columns per row (col-lg-6)
+//   3 steps   → 3 columns per row (col-lg-4)
+//   4 steps   → 4 columns per row (col-lg-3)
+//   5+ steps  → 3 columns per row (col-lg-4), last row auto-centered by justify-content-center
+function colLgClass(stepCount) {
+  if (stepCount <= 2) return "col-lg-6";
+  if (stepCount === 4) return "col-lg-3";
+  return "col-lg-4"; // 3 or 5+
+}
+
+const colLg = colLgClass(howtoSteps.length);
+
+// --- Note visibility: hide completely if show is false OR text is empty ---
+const showNote =
+  howtoNote.show === true &&
+  typeof howtoNote.text === "string" &&
+  howtoNote.text.trim().length > 0;
+
+// --- External link detection (for target/rel attributes) ---
+function isExternal(href) {
+  return typeof href === "string" && /^https?:\/\//i.test(href);
+}
+---
+
+<section id="cara-pesan" class="howto-section py-5" aria-labelledby="howto-title">
+  <div class="jalur-ayam">
+    <svg viewBox="0 0 1440 300" preserveAspectRatio="none">
+    <path
+      id="garisAyam"
+      d="M -60 190 C 220 40, 460 320, 720 180 C 980 40, 1220 300, 1500 150"
+      fill="none"
+      stroke="#ffc107"
+      stroke-width="4"
+      stroke-dasharray="10 10"
+      stroke-linecap="round"
+    />
+  </svg>
+
+  <div class="ayam">🐔</div>
+  </div>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="text-center mb-5" data-howto-animate>
+      <span class="text-kolom howto-eyebrow text-primary text-uppercase small fw-semibold">
+        {howtoIntro.eyebrow}
+      </span>
+      <h2 id="howto-title" class="text-kolom howto-heading mt-2">{howtoIntro.title}</h2>
+      <p class="text-kolom text-body-secondary mb-0">{howtoIntro.text}</p>
+    </div>
+
+    <!-- Ordered list of steps -->
+    <ol class="howto-steps row g-4 list-unstyled justify-content-center">
+      {howtoSteps.map((step, index) => {
+        const iconName = step.icon || "check-circle";
+        const hasLink = step.link && step.link.href && step.link.label;
+        const external = hasLink && isExternal(step.link.href);
+        return (
+          <li class:list={["col-12 col-md-6", colLg]} data-howto-animate>
+            <div class="howto-card">
+
+              <div class="howto-top">
+                {/* Visual number: aria-hidden because <ol> conveys order */}
+                <span class="howto-number" aria-hidden="true">{index + 1}</span>
+                <i class:list={["bi", `bi-${iconName}`, "howto-icon"]} aria-hidden="true"></i>
+              </div>
+
+              <h3 class="howto-title">{step.title}</h3>
+              <p class="howto-text">{step.text}</p>
+
+              {hasLink && (
+                <a
+                  href={step.link.href}
+                  class="howto-link"
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  <span>{step.link.label}</span>
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+              )}
+
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+
+    <!-- Note (only rendered when show=true and text non-empty) -->
+    {showNote && (
+      <p class="howto-note" role="note" data-howto-animate>
+        <i class:list={["bi", `bi-${howtoNote.icon || "info-circle"}`]} aria-hidden="true"></i>
+        <span>{howtoNote.text}</span>
+      </p>
+    )}
+
+  </div>
+</section>
+
+<script>
+  import "@/scripts/howto.js";
+</script>
+
+<style lang="scss">
+  @use "../styles/components/module-howto.scss"
+</style>

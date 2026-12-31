@@ -1,0 +1,262 @@
+---
+// Navbar.astro — Navbar "Noir & Blade" (Astro + Bootstrap 5 + GSAP)
+// Navbar TIDAK di-fade-in saat page load. GSAP untuk hide/show scroll & stagger menu mobile.
+import { WA_NUMBER, WA_MESSAGE, waHref } from '@/utils/whatsApp.js';
+---
+
+<nav id="navbar-noir" class="navbar navbar-expand-lg fixed-top navbar-noir" aria-label="Navigasi utama">
+  <div class="container">
+
+    <!-- Brand: ikon + teks, klik kembali ke atas -->
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#" data-scroll-top aria-label="Chicken Kuy Slawi — kembali ke atas">
+      <img
+        src="/logoChickenkuy.webp"
+        class="logo-brand"
+        alt=""
+        width="48"
+        height="48"
+        loading="eager"
+        decoding="async"
+        aria-hidden="true"
+      >
+      <div class="brand-text-wrap d-flex flex-column justify-content-center">
+        <span class="brand-title">CHICKEN KUY SLAWI</span>
+        <span class="brand-sub">By Oji</span>
+      </div>
+    </a>
+
+    <!-- Hamburger -->
+    <button class="navbar-toggler toggler-noir" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+            aria-controls="navbarMenu" aria-expanded="false" aria-label="Buka menu navigasi">
+      <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse" id="navbarMenu">
+      <ul class="navbar-nav mx-auto gap-3 gap-lg-4">
+        <li class="nav-item"><a class="nav-link" href="#galeri">Galeri</a></li>
+        <li class="nav-item"><a class="nav-link" href="#cara-pesan">Cara Pesan</a></li>
+        <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="#lokasi">Lokasi</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="d-grid d-md-block">
+        <a href={waHref} class="btn btn-success text-white btn-cta btn-lg rounded-pill mt-2 mt-md-0" target="_blank" rel="noopener noreferrer"
+         aria-label="Booking via WhatsApp (membuka tab baru)">
+        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+        <span>Booking</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style lang="scss">
+  /* Transform dikendalikan GSAP. CSS hanya untuk background & border. */
+  .navbar-noir {
+    background-color: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background-color .3s ease, border-color .3s ease;
+
+    .nav-link {
+      font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bs-light);
+
+    &:hover, &:focus-visible {
+      color: var(--bs-accent-cta);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: var(--bs-accent-cta);
+      text-underline-offset: 6px;
+    }
+    }
+  
+    &.scrolled  { background-color: var(--bs-secondary); border-bottom-color: var(--bs-accent-cta); 
+  .nav-link {
+  color: var(--bs-primary);
+  }
+  }
+    &.menu-open { background-color: var(--bs-secondary); 
+  .nav-link {
+  color: var(--bs-primary)!important;
+  }
+  }
+  }
+
+  /* Logo: ukuran tetap + tidak distorsi */
+  .logo-brand {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  /* Blok teks brand: batasi lebar agar tidak overflow */
+  .brand-text-wrap {
+    min-width: 0;
+    line-height: 1.1;
+  }
+
+  /* Judul brand: Playfair, kapital, letter-spacing, warna light */
+  .brand-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.16em;
+    color: var(--bs-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Sub-brand: kecil, redup, konsisten */
+  .brand-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bs-primary);
+    opacity: 0.75;
+    white-space: nowrap;
+  }
+
+  .btn-cta {
+  font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* Toggler: light → accent saat hover */
+  .toggler-noir {
+    color: var(--bs-primary);
+    border-color: var(--bs-primary);
+    &:hover, &:focus-visible { color: var(--bs-accent-cta); border-color: var(--bs-accent-cta); }
+    &:focus { box-shadow: none; }
+  }
+
+  /* HP: panel collapse solid + CTA selebar panel */
+  @media (max-width: 991.98px) {
+    .navbar-collapse {
+      background-color: var(--bs-secondary);
+      padding: 1rem .75rem;
+      margin-top: .75rem;
+      border-radius: .5rem;
+    }
+    .btn-cta { width: 100%; }
+  }
+
+  /* HP kecil: kecilkan brand agar tetap satu baris */
+  @media (max-width: 400px) {
+    .brand-title { font-size: 0.85rem; letter-spacing: 0.12em; }
+    .logo-brand  { width: 40px; height: 40px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .navbar-noir { transition: none; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const initNavbar = () => {
+    const navbar = document.getElementById('navbar-noir');
+    if (!navbar) return;
+
+    const collapseEl = document.getElementById('navbarMenu');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dur = reduceMotion ? 0 : 0.3;
+
+    let isHidden = false;
+    let lastY = 0;
+
+    // GSAP: hide/show navbar (perilaku Chrome). Inline transform, bukan CSS.
+    const setHidden = (next) => {
+      if (next === isHidden) return;
+      isHidden = next;
+      gsap.to(navbar, {
+        yPercent: next ? -100 : 0,
+        duration: dur,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      });
+    };
+
+    // 1) Transparan → solid saat scroll + sembunyikan saat turun
+    const isMenuOpen = () => collapseEl?.classList.contains('show');
+    const onScroll = () => {
+      const y = window.scrollY;
+      navbar.classList.toggle('scrolled', y > 24);
+
+      const delta = y - lastY;
+      if (Math.abs(delta) > 5) {
+        setHidden(delta > 0 && y > 100 && !isMenuOpen());
+        lastY = y;
+      }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // 2) Smooth scroll dengan offset tinggi navbar
+    const behavior = reduceMotion ? 'auto' : 'smooth';
+    const handleClick = (event) => {
+      const a = event.currentTarget;
+      const href = a.getAttribute('href');
+
+      // Logo / data-scroll-top → ke paling atas
+      if (href === '#' || href === '#beranda' || a.hasAttribute('data-scroll-top')) {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior });
+        return;
+      }
+      if (!href?.startsWith('#')) return;
+      const target = document.querySelector(href);
+      if (!target) return;
+
+      event.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY - navbar.offsetHeight - 8;
+      window.scrollTo({ top, behavior });
+    };
+    navbar.querySelectorAll('a[href^="#"], a[data-scroll-top]')
+      .forEach(el => el.addEventListener('click', handleClick));
+
+    // 3) Menu mobile: solid + stagger item + tutup otomatis setelah klik
+    if (collapseEl) {
+      collapseEl.addEventListener('show.bs.collapse', () => {
+        navbar.classList.add('menu-open');
+        setHidden(false);
+
+        if (!reduceMotion) {
+          // Fade-in saja, tanpa pergeseran (sesuai aturan dokumen)
+          gsap.from(collapseEl.querySelectorAll('.nav-item, .btn-cta'), {
+            autoAlpha: 0,
+            duration: 0.25,
+            stagger: 0.04,
+            ease: 'power1.out',
+            overwrite: 'auto',
+            clearProps: 'all', // bersihkan inline style agar konsisten saat dibuka lagi
+          });
+        }
+      });
+      collapseEl.addEventListener('hide.bs.collapse', () => navbar.classList.remove('menu-open'));
+
+      // Tutup otomatis setelah klik link (hanya di HP)
+      collapseEl.querySelectorAll('.nav-link, .btn-cta').forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 992 && collapseEl.classList.contains('show')) {
+            window.bootstrap?.Collapse?.getOrCreateInstance(collapseEl)?.hide();
+          }
+        });
+      });
+    }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initNavbar);
+  else initNavbar();
+</script>

@@ -1,0 +1,170 @@
+// How-To-Order section — mobile-first, uses Bootstrap CSS vars only.
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+
+.howto-section {
+  scroll-margin-top: calc(var(--navbar-height, 72px) + 1rem);
+  background-color: var(--bs-body-bg);
+  padding-block: 3rem;
+
+  @include media-breakpoint-up(lg) {
+    padding-block: 4.5rem;
+  }
+}
+
+.howto-eyebrow {
+  letter-spacing: 0.18em;
+}
+
+.howto-heading {
+  font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--bs-body-color);
+  margin-bottom: 0.75rem;
+}
+
+// ----- Card -----
+
+.howto-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem;
+  background-color: var(--bs-tertiary-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  @include media-breakpoint-up(lg) {
+    padding: 1.75rem;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.5rem 1rem rgba(var(--bs-body-color-rgb), 0.08);
+  }
+}
+
+.howto-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.howto-number {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--bs-primary);
+  color: var(--bs-body-bg);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.howto-icon {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--bs-primary);
+}
+
+.howto-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--bs-body-color);
+}
+
+.howto-text {
+  color: var(--bs-secondary-color);
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
+.howto-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 1rem;
+  min-height: 44px;
+  color: var(--bs-primary);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+// ----- Note -----
+
+.howto-note {
+  max-width: 42rem;
+  margin: 2.5rem auto 0;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--bs-body-color);
+  background-color: var(--bs-primary-bg-subtle);
+  border-radius: var(--bs-border-radius);
+  text-align: left;
+
+  i {
+    color: var(--bs-primary);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .howto-card {
+    transition: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+}
+
+.jalur-ayam {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.jalur-ayam svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ayam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 42px;
+  line-height: 1;
+}
+

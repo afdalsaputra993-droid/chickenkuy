@@ -1,0 +1,165 @@
+---
+// Footer.astro — Footer Chicken Kuy
+// Reads: site.js (name, subtitle, tagline, whatsapp),
+//        location.js (address, hoursConfig),
+//        lib/hours.js (summarizeHours),
+//        footer.js (nav, socials, credit, legal, brand).
+import { Image } from "astro:assets";
+import { WA_NUMBER, NAME, SUBTITLE, TAGLINE } from "@/utils/whatsApp.js";
+import { locationInfo, hoursConfig } from "@/data/location.js";
+import { summarizeHours } from "@/utils/hours.js";
+import {
+  footerBrand,
+  footerNav,
+  footerSocials,
+  footerCredit,
+  footerLegal,
+} from "@/data/footer.js";
+
+// --- Logo resolution (optional) ---
+const brandImageMap = import.meta.glob("/src/assets/brand/*.{png,jpg,jpeg,webp,svg}", { eager: true });
+let logoImg = null;
+if (footerBrand.logoImage) {
+  const path = `/src/assets/brand/${footerBrand.logoImage}`;
+  const mod = brandImageMap[path];
+  if (mod) logoImg = mod.default;
+}
+
+// --- Hours summary from shared data ---
+const hoursLines = summarizeHours(hoursConfig.hours);
+
+// --- Active socials (only those with href) ---
+const activeSocials = footerSocials.filter((s) => s.href && s.href.trim());
+
+// --- WhatsApp deep-link ---
+const waMessage = `Halo ${NAME}, saya mau bertanya`;
+const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+
+// --- Format phone number for display ---
+// "6281234567890" → "0812-3456-7890"
+function formatPhoneId(number) {
+  if (!number || typeof number !== "string") return "";
+  const digits = number.replace(/\D/g, "");
+  if (!digits) return number;
+  let local = digits;
+  if (local.startsWith("62")) local = "0" + local.slice(2);
+  if (local.length <= 4) return local;
+  if (local.length <= 8) return `${local.slice(0, 4)}-${local.slice(4)}`;
+  return `${local.slice(0, 4)}-${local.slice(4, 8)}-${local.slice(8)}`;
+}
+const phoneDisplay = formatPhoneId(WA_NUMBER);
+
+// --- Year: server render; client script updates on hydration ---
+const year = new Date().getFullYear();
+---
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#1A1A1A" fill-opacity="1" d="M0,96L48,128C96,160,192,224,288,213.3C384,203,480,117,576,122.7C672,128,768,224,864,261.3C960,299,1056,277,1152,256C1248,235,1344,213,1392,202.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>
+<footer class="site-footer" role="contentinfo">
+  <div class="container text-center">
+
+    <!-- Brand -->
+    <div class="footer-brand mb-4" data-footer-animate>
+      {logoImg ? (
+        <Image
+          src={logoImg}
+          alt={footerBrand.logoAlt}
+          height={48}
+          width={200}
+          class="footer-logo"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <div class="footer-brand-name">{NAME}</div>
+      )}
+      <div class="footer-brand-sub">{SUBTITLE}</div>
+      <p class="footer-tagline footer-muted mb-0">{TAGLINE}</p>
+    </div>
+
+    <!-- Nav -->
+    <nav class="footer-nav mb-4" aria-label="Navigasi footer" data-footer-animate>
+      <ul class="list-inline d-flex flex-wrap justify-content-center gap-2 gap-md-3 mb-0" role="list">
+        {footerNav.map((item) => (
+          <li>
+            <a href={item.href} class="footer-link">{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Contact: address / hours / WhatsApp -->
+    <div class="footer-contact mb-4" data-footer-animate>
+      <div class="footer-contact-item">
+        <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+        <address>{locationInfo.address}</address>
+      </div>
+
+      <div class="footer-contact-item">
+        <i class="bi bi-clock-fill" aria-hidden="true"></i>
+        <div>
+          {hoursLines.map((line) => (
+            <div>{line}</div>
+          ))}
+        </div>
+      </div>
+
+      <div class="footer-contact-item">
+        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+        <a href={waHref} target="_blank" rel="noopener noreferrer" class="footer-link">
+          {phoneDisplay}
+        </a>
+      </div>
+    </div>
+
+    <!-- Socials: only if at least one href is filled -->
+    {activeSocials.length > 0 && (
+      <div class="footer-socials mb-4" data-footer-animate>
+        <div class="d-flex justify-content-center gap-2">
+          {activeSocials.map((s) => (
+            <a
+              href={s.href}
+              class="footer-social"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${s.name} ${NAME}`}
+            >
+              <i class:list={["bi", `bi-${s.icon}`]} aria-hidden="true"></i>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <hr class="footer-divider" />
+
+    <!-- Legal -->
+    <div class="footer-legal" data-footer-animate>
+      <p class="footer-muted">
+        &copy; <span data-year>{year}</span> {footerLegal.owner}
+      </p>
+      <p class="footer-muted">
+        {footerCredit.href ? (
+          <a
+            href={footerCredit.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+          >
+            {footerCredit.text}
+          </a>
+        ) : (
+          <span>{footerCredit.text}</span>
+        )}
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  import "@/scripts/footer.js";
+  </script>
+
+  <style lang="scss">
+    @use "../styles/components/module-footer.scss";
+  </style>

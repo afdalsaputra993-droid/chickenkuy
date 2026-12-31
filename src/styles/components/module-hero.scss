@@ -1,0 +1,75 @@
+// Hero section styles.
+// No hardcoded colors — use Bootstrap CSS variables only.
+
+.hero-section {
+  // Padding-top clears the fixed navbar; fallback if navbar doesn't set it.
+  padding-top: calc(var(--navbar-height, 72px) + 1.5rem);
+  padding-bottom: 1rem;
+}
+
+.hero-inner {
+  width: 100%;
+}
+
+// Title: fluid type via clamp()
+.hero-title {
+  font-size: clamp(2rem, 5vw + 1rem, 3.5rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--bs-light);
+  margin-bottom: 0.5rem;
+}
+
+.hero-subtitle {
+  display: block;
+  font-size: clamp(1rem, 1.5vw + 0.75rem, 1.5rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--bs-light);
+  margin-top: 0.25rem;
+}
+
+.hero-tagline {
+  font-size: clamp(1.15rem, 1.5vw + 0.75rem, 1.5rem);
+  font-weight: 600;
+  color: var(--bs-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.hero-description {
+  color: var(--bs-light);
+  margin-bottom: 0;
+}
+
+// Image wrapper: 4:5 on mobile (capped height), 4:5 fills column on desktop.
+// Buttons: full width stacked on mobile, side-by-side from sm.
+.hero-actions .btn {
+  min-height: 44px; // ensure tap target
+}
+
+// Scroll indicator: bottom of section, centered.
+.hero-scroll {
+  padding-top: 1rem;
+  padding-bottom: 0.5rem;
+  text-align: center;
+}
+
+.hero-scroll-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.5rem;
+  color: var(--bs-body-color);
+  text-decoration: none;
+  border-radius: var(--bs-border-radius-sm);
+
+  &:hover { color: var(--bs-primary); }
+
+  &:focus-visible {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 3px;
+  }
+}

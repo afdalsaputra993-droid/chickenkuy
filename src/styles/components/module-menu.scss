@@ -1,0 +1,206 @@
+// Menu section — mobile-first, uses Bootstrap CSS vars only.
+
+.menu-section {
+  scroll-margin-top: calc(var(--navbar-height, 72px) + 1rem);
+  background-color: var(--bs-body-bg);
+}
+
+.menu-eyebrow {
+  color: var(--bs-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.menu-intro {
+  color: var(--bs-secondary-color);
+  max-width: 40rem;
+  margin-inline: auto;
+  margin-bottom: 0;
+}
+
+.menu-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.menu-media {
+  position: relative;
+}
+
+.menu-image-wrap {
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// Sold-out dimming
+.menu-card[data-sold-out="true"] {
+  .menu-image-wrap img {
+    opacity: 0.55;
+    filter: grayscale(0.35);
+  }
+
+  .menu-price {
+    color: var(--bs-secondary-color);
+  }
+}
+
+.menu-soldout-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+
+  span {
+    padding: 0.35rem 0.85rem;
+    background-color: var(--bs-dark);
+    color: var(--bs-white);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: var(--bs-border-radius-sm);
+  }
+}
+
+.menu-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--bs-border-radius-sm);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bs-white);
+  z-index: 2;
+
+  &--terlaris { background-color: var(--bs-primary); }
+  &--pedas    { background-color: var(--bs-danger); }
+  &--habis    { background-color: var(--bs-dark); }
+}
+
+.menu-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.menu-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  color: var(--bs-body-color);
+}
+
+.menu-desc {
+  font-size: 0.9rem;
+  color: var(--bs-secondary-color);
+  margin-bottom: 0.85rem;
+}
+
+.menu-variants {
+  border: 0;
+  padding: 0;
+  margin: 0 0 0.75rem;
+  min-width: 0;
+
+  .menu-variant-label {
+    font-size: 0.8rem;
+    color: var(--bs-secondary-color);
+    margin-bottom: 0.4rem;
+  }
+}
+
+.menu-variant-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 0.9rem;
+}
+
+.menu-price-row {
+  margin-top: auto;
+  margin-bottom: 0.85rem;
+}
+
+.menu-price {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--bs-primary);
+  line-height: 1.1;
+}
+
+.menu-order-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+// Focus styles — Bootstrap handles .btn-check:focus-visible + .btn, but
+// we add an explicit ring for clarity across browsers.
+.btn-check:focus-visible + .menu-variant-btn {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+}
+
+.menu-card :focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+}
+
+// Reduced motion
+@media (prefers-reduced-motion: reduce) {
+  .menu-card {
+    transition: none;
+
+    &:hover { transform: none; }
+  }
+}
+
+.jalur-ayam {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.jalur-ayam svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ayam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 42px;
+  line-height: 1;
+}

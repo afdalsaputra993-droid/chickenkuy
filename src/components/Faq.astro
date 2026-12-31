@@ -1,0 +1,110 @@
+---
+// Faq.astro — Section FAQ Chicken Kuy
+// Bootstrap Collapse module + GSAP reveal. All content from faq.js and site.js.
+import { WA_NUMBER } from "@/utils/whatsApp.js";
+import { faqIntro, faqContact, faqItems } from "@/data/faq.js";
+
+// Build WhatsApp deep-link (same pattern as other sections)
+const waLink = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(faqContact.waMessage)}`;
+---
+
+<section id="faq" class="faq-section py-5" aria-labelledby="faq-title">
+
+  <div class="jalur-ayam">
+    <svg viewBox="0 0 1440 300" preserveAspectRatio="none">
+    <path
+      id="garisAyam"
+      d="M -60 190 C 220 40, 460 320, 720 180 C 980 40, 1220 300, 1500 150"
+      fill="none"
+      stroke="#ffc107"
+      stroke-width="4"
+      stroke-dasharray="10 10"
+      stroke-linecap="round"
+    />
+  </svg>
+
+  <div class="ayam">🐔</div>
+  </div>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="text-center mb-5">
+      <span class="faq-eyebrow text-primary text-uppercase small fw-semibold" data-eyebrow>
+        {faqIntro.eyebrow}
+      </span>
+      <h2 id="faq-title" class="faq-title mt-2" data-title>{faqIntro.title}</h2>
+      <p class="text-body-secondary mb-0" data-text>{faqIntro.text}</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-8">
+
+        <!-- Accordion: one item open at a time via data-bs-parent -->
+        <div class="accordion faq-accordion" id="faqAccordion">
+          {faqItems.map((item, index) => {
+            const isFirst = index === 0;
+            return (
+              <div class="accordion-item" data-faq>
+                <h3 class="accordion-header" id={`faq-heading-${item.id}`}>
+                  <button
+                    class:list={["accordion-button", !isFirst && "collapsed"]}
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target={`#faq-panel-${item.id}`}
+                    aria-expanded={isFirst ? "true" : "false"}
+                    aria-controls={`faq-panel-${item.id}`}
+                  >
+                    {item.question}
+                  </button>
+                </h3>
+                <div
+                  id={`faq-panel-${item.id}`}
+                  class:list={["accordion-collapse", "collapse", isFirst && "show"]}
+                  data-bs-parent="#faqAccordion"
+                  role="region"
+                  aria-labelledby={`faq-heading-${item.id}`}
+                >
+                  <div class="accordion-body">
+                    <p>{item.answer}</p>
+                    {item.link && (
+                      <a href={item.link.href} class="faq-answer-link">
+                        {item.link.label}
+                        <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <!-- Contact block -->
+        <div class="faq-contact">
+          <h3 class="h4" data-kontak-title>{faqContact.title}</h3>
+          <p class="text-body-secondary" data-kontak-text>{faqContact.text}</p>
+          <a
+            href={waLink}
+            class="btn btn-success text-white rounded-pill btn-lg"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${faqContact.buttonLabel} (membuka tab baru)`}
+            data-kontak-cta
+          >
+            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+            <span>{faqContact.buttonLabel}</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/scripts/faq.js";
+</script>
+
+<style lang="scss">
+  @use "../styles/components/module-faq.scss";
+</style>

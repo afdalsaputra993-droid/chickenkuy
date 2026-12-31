@@ -1,0 +1,136 @@
+// Gallery carousel — mobile-first, uses Bootstrap CSS vars only.
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+
+.gallery {
+  --gallery-gap: 1rem;
+  --gallery-item-w: 62vw;
+  background-color: var(--bs-body-bg);
+
+  @include media-breakpoint-up(md) { --gallery-item-w: 38vw; }
+  @include media-breakpoint-up(lg) {
+    --gallery-gap: 1.25rem;
+    --gallery-item-w: 24vw;
+  }
+}
+
+.gallery-viewport {
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+
+  &--dragging { cursor: grabbing; }
+
+  &--reduced {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    cursor: default;
+    -webkit-mask-image: none;
+            mask-image: none;
+    scrollbar-width: thin;
+    .gallery-item { scroll-snap-align: start; }
+  }
+}
+
+.gallery-track {
+  display: flex;
+  will-change: transform;
+}
+
+.gallery-set {
+  display: flex;
+  gap: var(--gallery-gap);
+  padding: 0 var(--gallery-gap) 0 0;
+  margin: 0;
+  list-style: none;
+  flex-shrink: 0;
+}
+
+.gallery-item {
+  flex-shrink: 0;
+  width: var(--gallery-item-w);
+  max-width: 340px;
+}
+
+.gallery-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: var(--bs-border-radius);
+  background-color: var(--bs-secondary-bg);
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+
+  &:hover,
+  &:focus-visible { transform: scale(1.02); }
+  &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 3px; }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+}
+
+.gallery-badge {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.55);
+  border-radius: var(--bs-border-radius-sm);
+}
+
+.gallery-caption-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem 0.75rem 0.75rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 100%);
+  text-align: left;
+}
+
+.gallery-caption-text {
+  display: block;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+#galleryModal {
+  .modal-body img {
+    max-height: 80svh;
+    max-width: 100%;
+    width: auto;
+    object-fit: contain;
+    margin-inline: auto;
+    border-radius: var(--bs-border-radius);
+  }
+  .btn-close {
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0.5rem 0.5rem 0.5rem auto;
+    background-size: 1.15em;
+  }
+}
