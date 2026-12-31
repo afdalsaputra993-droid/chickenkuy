@@ -19,7 +19,7 @@ export const locationInfo = {
   //   3) Ganti mapEmbedSrc dengan URL tersebut
   mapsQuery: "Slawi, Kabupaten Tegal, Jawa Tengah",
   mapEmbedSrc:
-    "https://www.google.com/maps?q=Slawi%2C%20Kabupaten%20Tegal%2C%20Jawa%20Tengah&output=embed",
+    "https://maps.app.goo.gl/9ez9nhF1wd234NTQA",
   // Ganti file di src/assets/location/ dengan nama sama (jpg/webp, rasio 4:3)
   storefrontImage: "1.webp",
   storefrontAlt: "Tampak depan lapak Chicken Kuy di Slawi",
